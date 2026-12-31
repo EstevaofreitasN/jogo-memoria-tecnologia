@@ -1,0 +1,23 @@
+/* CSS do jogo da memória (sem biblioteca) */
+body { font-family: Arial, sans-serif; background: #101827; color: #fff; margin: 0; padding: 24px; }
+main { max-width: 720px; margin: 0 auto; text-align: center; }
+#placar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-weight: bold; }
+#placar span { background: #1d2a44; padding: 8px 12px; border-radius: 999px; }
+#tabuleiro {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0;
+}
+.carta {
+  height: 96px; border: 0; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(135deg, #0969da, #6f42c1);
+  color: #fff; font-size: 20px; font-weight: bold;
+  transition: transform .2s, background .2s;
+}
+.carta:hover { transform: translateY(-3px); }
+.carta.virada { background: #fff; color: #17233b; }
+.carta.achada { background: #2da44e; color: #fff; cursor: default; }
+button.acao, #novo-jogo, #nivel {
+  padding: 12px 18px; border: 0; border-radius: 10px; margin: 4px;
+  background: #2da44e; color: #fff; font-weight: bold; cursor: pointer;
+}
+#mensagem { min-height: 24px; font-size: 20px; font-weight: bold; }
+@media (max-width: 560px) { .carta { height: 72px; font-size: 15px; } }
